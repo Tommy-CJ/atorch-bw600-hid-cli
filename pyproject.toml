@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atorch-bw600-hid-cli"
+version = "1.0.0"
+description = "Standalone HID CLI adapter for ATORCH BW150/BW600"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["hid>=1.0.6"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Topic :: System :: Hardware",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.0"]
+
+[project.scripts]
+atorch-bw600 = "bw_hid_adapter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bw_hid_adapter*"]
